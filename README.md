@@ -20,3 +20,36 @@ dấu sẽ phụ thuộc vào vế nhân sau do vế trước > 0, lấy ví d�
 
 Quy trình của Logistic: <img width="623" height="270" alt="{0686BD46-90AF-4336-9338-AE15B909F759}" src="https://github.com/user-attachments/assets/cebbba05-fce5-44db-9e3f-96b94a1fd82b" />
 
+II. Softmax Regression
+Bài toán Softmax sẽ giống bài toán Logistic chỉ khác thay vì chỉ là bài toán phân loại nhị phân thì Softmax sẽ sử dụng để phân loại nhiều hơn 2 nhãn (ví dụ như chó, mèo, lợn...). Ở bài toán Softmax, chúng ta cần 1 hàm có khả năng:
++ Tính K điểm số tuyến tính riêng biệt
++ Biến đổi K điểm số này thành K xác suất riêng biệt (P(y = k|x))
++ Đảm bảo K xác suất này = 1.
+
+Ví dụ: Cho bài toán (Chó/Mèo/Gà, K =3). Ta có z = [2.0, 1.0, -1.0]
+- Lấy hàm mũ: e(chó) = e^2 = 7.39, e(mèo) = 2.72, e(gà) = 0.37
+- Chuẩn hóa: P(chó) = 7.39/(Tổng e mũ) = 0.705, tương tự với P(mèo), P(gà)
+- Ta thu được y^ = [0.705, 0.26, 0.035]
+
+Gradient descent cho Softmax Regression
+- Mục tiêu cuối cùng là tìm ra ma trận trọng số W và vector b sao cho hàm L đạt giá trị nhỏ nhất, để làm được điều này, mô hình cần sử dụng thuật toán và tính đạo hàm L theo W và b, khó khăn ở đây là hàm L không nối trực tiếp với W và b mà thông qua như sau:
++ Ma trận W và b tạo ra z.
++ z đi qua softmax tạo ra xác suất dự đoạn y^.
++ Xác suất y^ dùng để dự đoán hàm L.
+Vì vậy ta sử dụng quy tắc chuỗi(Chain Rule), thay vì tính đạo hàm L theo W hay b, thì ta sẽ tìm "đạo hàm trung gian" của L theo z trước, sau đó mới tính đạo hàm z theo W và b.
+Cụ thể công thức như sau: <img width="189" height="78" alt="{EE3505F8-1CD4-46DB-9F76-D5174BD29C7A}" src="https://github.com/user-attachments/assets/eee2afb1-aa27-416f-83b2-063d94948c7d" />
+
+Ta chia thành 2 thành phần: 
++ Thành phần 1: đạo hàm L theo y^
++ Thành phần 2: đạo hàm y^ theo z : chia thành 2 trường hợp j = k và j != k
+Kết quả thu được: <img width="143" height="70" alt="{8B016EE8-6D7C-41BD-89DA-9A1813CE9AC1}" src="https://github.com/user-attachments/assets/95d4b145-a3b6-4805-b7f8-c4f5227767ae" />
+
+Sau khi tính được đạo hàm L theo z, ta có thể đơn giản tính nốt đạo hàm theo W và b:
++ Tính theo b: <img width="378" height="64" alt="{76DA8720-4FBD-4532-A862-C4FC490EB740}" src="https://github.com/user-attachments/assets/474eded8-d3fe-4c66-b1ed-06e86684f485" />
++ tính theo W: <img width="321" height="67" alt="{844E4BA6-8419-49A4-8932-D96187F68BF1}" src="https://github.com/user-attachments/assets/97e9f6f8-7862-4cf7-acc1-1a32e628fd05" />
+
+Quy trình huấn luyện của Softmax Regression:<img width="825" height="407" alt="{F72CA8DF-9A9A-4602-B052-A9D9F44AA426}" src="https://github.com/user-attachments/assets/3273c5a1-2a1d-4a9b-b795-ed8418e96bf8" />
+
+
+
+
